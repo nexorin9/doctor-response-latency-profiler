@@ -1,0 +1,35 @@
+{
+  "name": "doctor-response-latency-profiler-cli",
+  "version": "1.0.0",
+  "description": "TypeScript CLI for Doctor Response Latency Profiler",
+  "main": "dist/index.js",
+  "bin": {
+    "dr-laten": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "watch": "tsc --watch"
+  },
+  "keywords": [
+    "his",
+    "latency",
+    "profiler",
+    "medical"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^12.1.0",
+    "ora": "^5.4.1",
+    "cli-table3": "^0.6.5",
+    "inquirer": "^8.2.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/inquirer": "^8.2.10",
+    "typescript": "^5.3.3",
+    "tsx": "^4.7.0"
+  }
+}

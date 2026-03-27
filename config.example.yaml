@@ -1,0 +1,52 @@
+# 医生操作响应延迟画像系统配置文件示例
+# 复制此文件为 config.yaml 并修改参数
+
+# 数据文件路径
+data:
+  operations_csv: "data/his_operations.csv"      # HIS操作日志CSV路径
+  doctor_info_csv: "data/doctor_info.csv"         # 医生信息CSV路径
+  quality_csv: "data/quality_indicators.csv"      # 质量指标CSV路径
+
+# 异常检测参数
+anomaly:
+  zscore_threshold: 2.0          # Z-score异常检测阈值（>2.0视为异常）
+  iqr_k: 1.5                     # IQR异常检测系数（1.5倍IQR）
+
+# 聚类分析参数
+clustering:
+  n_clusters: 4                  # 聚类数量（默认4个聚类）
+  feature_names:                  # 聚类特征名称
+    - "mean_latency"              # 平均时延
+    - "std_latency"               # 时延标准差
+    - "anomaly_rate"              # 异常率
+
+# LLM报告生成参数
+llm:
+  provider: "openai"              # LLM提供者: "openai" 或 "anthropic"
+  model: "gpt-4o-mini"            # 模型名称
+  temperature: 0.3                # 生成温度（0-1，越低越确定性）
+  max_tokens: 2000               # 最大生成token数
+
+# 性能优化参数
+performance:
+  auto_sample: true               # 是否自动采样大数据集
+  max_sample_size: 10000         # 最大采样记录数
+  large_dataset_threshold: 50000  # 大数据集阈值
+
+# 输出配置
+output:
+  output_dir: "reports"           # 默认输出目录
+  save_json: true                 # 是否保存JSON格式结果
+  save_csv: true                  # 是否保存CSV格式结果
+  save_markdown: true             # 是否保存Markdown报告
+
+# 可视化配置
+visualization:
+  enabled: true                  # 是否启用可视化
+  dpi: 150                       # 图片DPI
+  figure_size: [10, 6]           # 图片尺寸（英寸）
+  chart_types:                    # 启用的图表类型
+    - "latency_bar"              # 时延柱状图
+    - "boxplot"                  # 箱线图
+    - "heatmap"                  # 热力图
+    - "timeline"                 # 时间线
